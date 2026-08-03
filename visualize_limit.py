@@ -4,7 +4,7 @@ Visualize verified G_{n,2} solutions as n grows.
 
 Panels
   limit_surface.png      normalized label field x/N over (s/n, cell-index/M),
-                         bicubically rendered as a continuous visual surface
+                         rendered as exact discrete blocks (no interpolation)
   limit_surface3d.png    3D surface of the same field for the largest n
   limit_polar.png        polar (disk) rendering: s -> angle, cell index -> radius
   limit_convergence.png  (a) column sums S_s/mu -> 1, (b) relative spread vs n (log-log)
