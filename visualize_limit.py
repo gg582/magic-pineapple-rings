@@ -81,12 +81,12 @@ def fig_surface(sols, ns=(8, 16, 64, 256)):
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), constrained_layout=True)
     for ax, n in zip(axes.flat, ns):
         Z = matrix(sols[str(n)] if str(n) in sols else sols[n], n)
-        ax.imshow(Z, aspect="auto", interpolation="bicubic", cmap="viridis",
+        ax.imshow(Z, aspect="auto", interpolation="nearest", cmap="viridis",
                   extent=[0, 1, 0, 1], origin="lower", vmin=0, vmax=1)
         ax.set_title(f"n = {n}   (grid {n}x{M}, N={3*n})")
         ax.set_xlabel(r"$s/n \to \theta/2\pi$")
         ax.set_ylabel("cell index / M")
-    fig.suptitle(r"Normalized label field $x/N$ over $V_{n,2}$: smooth geometric rendering as $n$ grows")
+    fig.suptitle(r"Discrete normalized label field $x/N$ over $V_{n,2}$ (no interpolation)")
     fig.savefig("limit_surface.png", dpi=150)
     plt.close(fig)
 
@@ -98,7 +98,7 @@ def fig_surface3d(sols, n=256):
     X, Y = np.meshgrid(xs, ys)
     fig = plt.figure(figsize=(10, 7))
     ax = fig.add_subplot(111, projection="3d")
-    ax.plot_surface(X, Y, Z, cmap="viridis", linewidth=0, antialiased=True,
+    ax.plot_surface(X, Y, Z, cmap="viridis", linewidth=0, antialiased=False,
                     rcount=200, ccount=400)
     ax.set_xlabel(r"$s/n$")
     ax.set_ylabel("cell index / M")
