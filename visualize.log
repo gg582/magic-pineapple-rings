@@ -1,0 +1,34 @@
+exact 4
+exact 8
+exact 16
+sls 32
+sls 64
+sls 128
+have n: [4, 8, 16, 32, 64, 128]
+limit_surface.png
+limit_surface3d.png
+Traceback (most recent call last):
+  File "/home/yjlee/magic-pineapples/visualize_limit.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "/home/yjlee/magic-pineapples/visualize_limit.py", line 174, in main
+    fig_polar(sols, n=big)
+    ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/yjlee/magic-pineapples/visualize_limit.py", line 118, in fig_polar
+    ax.pcolormesh(T, R, Z, cmap="viridis", shading="gouraud", vmin=0, vmax=1)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/matplotlib/__init__.py", line 1525, in inner
+    return func(
+        ax,
+        *map(cbook.sanitize_sequence, args),
+        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+  File "/usr/lib/python3/dist-packages/matplotlib/axes/_axes.py", line 6522, in pcolormesh
+    X, Y, C, shading = self._pcolorargs('pcolormesh', *args,
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                        shading=shading, kwargs=kwargs)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/matplotlib/axes/_axes.py", line 6060, in _pcolorargs
+    raise TypeError('Dimensions of C %s are incompatible with'
+                    ' X (%d) and/or Y (%d); see help(%s)' % (
+                        C.shape, Nx, Ny, funcname))
+TypeError: Dimensions of C (3, 128) are incompatible with X (129) and/or Y (4); see help(pcolormesh)
